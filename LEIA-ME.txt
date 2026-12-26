@@ -1,0 +1,12 @@
+NEXUS — pacote para publicar e abrir no celular
+
+Este pacote precisa ser publicado em uma hospedagem HTTPS para virar um link que abra no celular e permita instalação na tela inicial.
+
+1) Publique TODO o conteúdo desta pasta como site estático (a página inicial é index.html).
+2) Abra o link HTTPS no Safari (iPhone) ou Chrome (Android).
+3) iPhone: Compartilhar > Adicionar à Tela de Início. Android: menu ⋮ > Instalar app / Adicionar à tela inicial.
+4) Use sempre o mesmo navegador e aparelho para manter o progresso local.
+
+IMPORTANTE: o progresso é salvo automaticamente no armazenamento do navegador. Para sincronizar entre aparelhos, é necessário configurar o Supabase no projeto e entrar com a mesma conta. Não limpe os dados do navegador.
+
+A página usa a conexão à internet para carregar as bibliotecas externas na primeira abertura. O service worker guarda a estrutura básica do site para ajudar em retornos posteriores.
