@@ -1,0 +1,38 @@
+name: Extract NEXUS package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "NEXUS_0_4_17_PUBLICAR_CELULAR.zip"
+      - ".github/workflows/extract-nexus.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Extract site files
+        run: |
+          set -euo pipefail
+          archive="NEXUS_0_4_17_PUBLICAR_CELULAR.zip"
+          test -f "$archive"
+          mkdir -p /tmp/nexus-package
+          unzip -oq "$archive" -d /tmp/nexus-package
+          test -f /tmp/nexus-package/index.html
+          cp -a /tmp/nexus-package/. .
+          rm -f "$archive"
+          test -f index.html
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add NEXUS 0.4.17 site files"
+            git push
+          fi
