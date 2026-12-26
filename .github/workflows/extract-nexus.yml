@@ -5,7 +5,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "NEXUS_0_4_17_PUBLICAR_CELULAR.zip"
       - ".github/workflows/extract-nexus.yml"
 
 permissions:
@@ -17,16 +16,20 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Download NEXUS package from Dropbox
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 \
+            'https://www.dropbox.com/scl/fi/ys20n10a9c8z72fbil8s1/NEXUS_0_4_17_PUBLICAR_CELULAR-1.zip?rlkey=r3jxnvrg61dlsziyiw51vjbfr&dl=1' \
+            -o /tmp/nexus-package.zip
+          unzip -tq /tmp/nexus-package.zip
       - name: Extract site files
         run: |
           set -euo pipefail
-          archive="NEXUS_0_4_17_PUBLICAR_CELULAR.zip"
-          test -f "$archive"
           mkdir -p /tmp/nexus-package
-          unzip -oq "$archive" -d /tmp/nexus-package
+          unzip -oq /tmp/nexus-package.zip -d /tmp/nexus-package
           test -f /tmp/nexus-package/index.html
           cp -a /tmp/nexus-package/. .
-          rm -f "$archive"
           test -f index.html
       - name: Commit extracted files
         run: |
