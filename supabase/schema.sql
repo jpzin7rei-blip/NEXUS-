@@ -26,3 +26,12 @@ create policy "Users can update own NEXUS state"
   with check (auth.uid() = user_id);
 
 grant select, insert, update on public.user_app_state to authenticated;
+
+
+-- Permite que o próprio titular apague o estado de estudo da sua conta.
+drop policy if exists "Users can delete own NEXUS state" on public.user_app_state;
+create policy "Users can delete own NEXUS state"
+  on public.user_app_state for delete
+  using (auth.uid() = user_id);
+
+grant select, insert, update, delete on public.user_app_state to authenticated;
