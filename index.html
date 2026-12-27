@@ -794,23 +794,27 @@ const QUESTIONS=[
 ['Geografia','Globalização e divisão internacional do trabalho','Difícil','Uma empresa projeta um produto em um país, obtém componentes em vários outros e concentra a montagem em uma região de baixos custos. Esse arranjo evidencia:',['Autarquia econômica','Fragmentação internacional das etapas produtivas','Fim dos fluxos comerciais','Desindustrialização uniforme em todos os países'],1,'As cadeias globais de valor distribuem etapas produtivas por diferentes territórios conforme custos, infraestrutura, tecnologia e estratégias empresariais.','ENEM 2023','ENEM anterior'],
 ['Português','Variação linguística e adequação','Médio','Em uma entrevista formal, um falante adapta vocabulário e construções ao público e à situação comunicativa. Esse fenômeno exemplifica:',['Erro gramatical inevitável','Adequação linguística ao contexto de uso','Desaparecimento das variedades regionais','Ausência de planejamento discursivo'],1,'A língua apresenta variação; falantes ajustam registros e escolhas linguísticas conforme interlocutores, finalidade e contexto.','ENEM 2021','ENEM anterior']
 ];
-QUESTIONS.splice(0,QUESTIONS.length,...QUESTIONS.map(function(row,index){
-  return {
-   id:'nq'+index,
-   exam:row[8]==='ENEM anterior'?'ENEM anteriores':row[8]==='Vestibular'?'Vestibulares':(index>=19?'ENEM 2027':'PAS UNB3'),
-   subject:row[0],
-   topic:row[1],
-   level:row[2],
-   prompt:row[3],
-   options:row[4],
-   answer:row[5],
-   explanation:row[6],
-   source:row[7]||'Banco original NEXUS',
-   sourceType:row[8]||'Questão-base',
-   year:(row[7]||'').match(/20[0-9]{2}/)?.[0]||'',
-   authored:true
-  };
-}));
+var _nexusNormalizedQuestions=[];
+for(var _nexusQuestionIndex=0;_nexusQuestionIndex<QUESTIONS.length;_nexusQuestionIndex++){
+  var _nexusQuestionRow=QUESTIONS[_nexusQuestionIndex];
+  _nexusNormalizedQuestions.push({
+    id:'nq'+_nexusQuestionIndex,
+    exam:_nexusQuestionRow[8]==='ENEM anterior'?'ENEM anteriores':_nexusQuestionRow[8]==='Vestibular'?'Vestibulares':(_nexusQuestionIndex>=19?'ENEM 2027':'PAS UNB3'),
+    subject:_nexusQuestionRow[0],
+    topic:_nexusQuestionRow[1],
+    level:_nexusQuestionRow[2],
+    prompt:_nexusQuestionRow[3],
+    options:_nexusQuestionRow[4],
+    answer:_nexusQuestionRow[5],
+    explanation:_nexusQuestionRow[6],
+    source:_nexusQuestionRow[7]||'Banco original NEXUS',
+    sourceType:_nexusQuestionRow[8]||'Questão-base',
+    year:(_nexusQuestionRow[7]||'').match(/20[0-9]{2}/)?(_nexusQuestionRow[7]||'').match(/20[0-9]{2}/)[0]:'',
+    authored:true
+  });
+}
+QUESTIONS.splice(0,QUESTIONS.length);
+Array.prototype.push.apply(QUESTIONS,_nexusNormalizedQuestions);
 
 // Banco ampliado: questões autorais para cada tópico e desdobramento curricular.
 // Cada conteúdo recebe 5 itens (1 fácil, 1 médio e 3 difíceis), com foco em
