@@ -645,7 +645,8 @@ const {useEffect, useMemo, useState}=React;
 
 
 const SUPABASE_CONFIG_KEY='nexus_supabase_config_v1';
-function readSupabaseConfig(){try{return JSON.parse(localStorage.getItem(SUPABASE_CONFIG_KEY)||'null')}catch{return null}}
+const NEXUS_SUPABASE_DEFAULT={url:'https://aaormtszpbcwszeippmy.supabase.co',anonKey:'sb_publishable_Vv-hmOcVfUSIA6RkwA3mCA_ftvG-jHt'};
+function readSupabaseConfig(){try{return JSON.parse(localStorage.getItem(SUPABASE_CONFIG_KEY)||'null')||NEXUS_SUPABASE_DEFAULT}catch{return NEXUS_SUPABASE_DEFAULT}}
 const supabaseConfig=readSupabaseConfig();
 const supabase=(window.supabase&&supabaseConfig?.url&&supabaseConfig?.anonKey)?window.supabase.createClient(supabaseConfig.url,supabaseConfig.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const KEY='nexus_v1_data';
