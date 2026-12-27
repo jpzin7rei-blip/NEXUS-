@@ -6,8 +6,10 @@ module.exports = async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Método não permitido.' });
   }
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+  // A URL e a chave anon/publishable são públicas e já vêm da configuração do cliente.
+  // A chave de IA continua exclusivamente no ambiente seguro da Vercel.
+  const supabaseUrl = process.env.SUPABASE_URL || req.headers['x-supabase-url'];
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || req.headers.apikey;
   const gatewayKey = process.env.AI_GATEWAY_API_KEY;
   if (!supabaseUrl || !supabaseAnonKey) {
     return res.status(503).json({ error: 'A integração do Supabase ainda não foi configurada no servidor.' });
