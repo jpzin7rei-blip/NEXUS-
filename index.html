@@ -794,12 +794,24 @@ const QUESTIONS=[
 ['Geografia','Globalização e divisão internacional do trabalho','Difícil','Uma empresa projeta um produto em um país, obtém componentes em vários outros e concentra a montagem em uma região de baixos custos. Esse arranjo evidencia:',['Autarquia econômica','Fragmentação internacional das etapas produtivas','Fim dos fluxos comerciais','Desindustrialização uniforme em todos os países'],1,'As cadeias globais de valor distribuem etapas produtivas por diferentes territórios conforme custos, infraestrutura, tecnologia e estratégias empresariais.','ENEM 2023','ENEM anterior'],
 ['Português','Variação linguística e adequação','Médio','Em uma entrevista formal, um falante adapta vocabulário e construções ao público e à situação comunicativa. Esse fenômeno exemplifica:',['Erro gramatical inevitável','Adequação linguística ao contexto de uso','Desaparecimento das variedades regionais','Ausência de planejamento discursivo'],1,'A língua apresenta variação; falantes ajustam registros e escolhas linguísticas conforme interlocutores, finalidade e contexto.','ENEM 2021','ENEM anterior']
 ];
-let i=0;
-while(i!==QUESTIONS.length){
- const x=QUESTIONS[i];
- QUESTIONS[i]={id:'nq'+i,exam:x[8]==='ENEM anterior'?'ENEM anteriores':x[8]==='Vestibular'?'Vestibulares':(i-12>=0?'ENEM 2027':'PAS UNB3'),subject:x[0],topic:x[1],level:x[2],prompt:x[3],options:x[4],answer:x[5],explanation:x[6],source:x[7]||'Banco original NEXUS',sourceType:x[8]||'Questão-base',year:(x[7]||'').match(/20\\d\\d/)?.[0]||'',authored:true};
- i+=1;
-}
+QUESTIONS.forEach(function(row,index){
+  var item=row;
+  QUESTIONS[index]={
+   id:'nq'+index,
+   exam:item[8]==='ENEM anterior'?'ENEM anteriores':item[8]==='Vestibular'?'Vestibulares':(index>=19?'ENEM 2027':'PAS UNB3'),
+   subject:item[0],
+   topic:item[1],
+   level:item[2],
+   prompt:item[3],
+   options:item[4],
+   answer:item[5],
+   explanation:item[6],
+   source:item[7]||'Banco original NEXUS',
+   sourceType:item[8]||'Questão-base',
+   year:(item[7]||'').match(/20[0-9]{2}/)?.[0]||'',
+   authored:true
+  };
+});
 
 // Banco ampliado: questões autorais para cada tópico e desdobramento curricular.
 // Cada conteúdo recebe 5 itens (1 fácil, 1 médio e 3 difíceis), com foco em
